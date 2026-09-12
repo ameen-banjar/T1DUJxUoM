@@ -144,3 +144,9 @@ and v4.0.0 (DOI [10.5281/zenodo.20693048](https://doi.org/10.5281/zenodo.2069304
 correspond to superseded analyses (different split protocol, and — for v4.0.0 — the
 standardised-space perturbation defect described above) and should **not** be cited as supporting
 the results in the current paper.
+
+## Funding
+
+This work was funded by the University of Jeddah, Jeddah, Saudi Arabia, under grant No.
+UJ-24-SUTU-1166. The authors thank the University of Jeddah for its technical and financial
+support.
