@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+
+# real-data evaluation outputs contain per-participant results: never commit
+outputs/evaluation/
+sens_models/

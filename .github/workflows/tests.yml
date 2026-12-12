@@ -1,7 +1,8 @@
 name: tests
 
 # Guards the physiological monotonicity-penalty perturbation against the
-# standardised-space bug (it must correspond to x' = 1.5*x in raw units).
+# standardised-space bug (it must correspond to x' = 1.5*x in raw units), keeps
+# the v5.0.0 (published-paper) artefacts frozen, and tests the v5.1.0 tools.
 # Runs on every push and pull request.
 
 on:
@@ -22,6 +23,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install numpy pytest
-      - name: Run perturbation unit tests
-        run: pytest -q tests/test_perturbation.py
+          pip install numpy pandas pyyaml scikit-learn pytest
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Run all tests
+        run: pytest -q tests/

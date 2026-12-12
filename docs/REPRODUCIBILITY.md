@@ -1,4 +1,7 @@
-# Reproducibility Guide (T1DUJxUoM v5.0.0)
+# Reproducibility Guide (T1DUJxUoM v5.1.0)
+
+> The published paper (Front. Endocrinol. 17:1958918) corresponds to release v5.0.0. Release
+> v5.1.0 adds the tools described in Section 7 and leaves every v5.0.0 file unchanged.
 
 This repository provides a reproducible pipeline for training and evaluating a **six-configuration
 ablation** of physiology-guided LSTM digital twins for Type 1 Diabetes, replicated across **two
@@ -85,3 +88,29 @@ persistence baseline outperforms every trained neural configuration on multi-hor
 60/120 minutes in both cohorts — see the paper's Results and Discussion for the full statistics and
 the argument that forecasting accuracy and treatment-response plausibility must be audited
 separately, not assumed to track one another.
+
+
+## 7. Additions in v5.1.0
+
+| Component | Purpose |
+|---|---|
+| `evaluation/01`-`05` | Real-data evaluation of the published checkpoints: verification of the paper's RMSE values, clinical metrics (Clarke error grid, event detection, TIR/TBR/TAR, GRI), conformal uncertainty calibration, dose-response timing and magnitude, accuracy-plausibility trade-off |
+| `evaluation/06_sensitivity_train.py` | One-at-a-time retraining of `FullCore` with $\tau_{ins} \in \{120, 240\}$ min, $\tau_{carbs} \in \{90, 180\}$ min and $p_{mask} \in \{0.4, 0.8\}$ (seeds 42 and 43), identical in every other respect to the published training code |
+| `tools/check_eligibility.py` | Participant-eligibility criteria E1-E6 for a new cohort, run locally |
+| `docs/PROTOCOL.md` | Validation protocol for new T1D cohorts and its Saudi instantiation |
+| `tests/test_v510_additions.py` | SHA-256 freeze of v5.0.0 artifacts; tests of the new tools |
+
+**Verification.** On the published checkpoints, `02_verify_and_clinical.py` reproduces the paper's
+one-step RMSE (750 participant-configuration-seed rows, maximum absolute difference 0.000004 mg/dL)
+and rollout RMSE (3100 rows, maximum absolute difference 0.00026 mg/dL). One epoch of
+`06_sensitivity_train.py` at the published constants yields weights identical to the published
+training code (maximum parameter difference 0).
+
+**IOB/COB rebuild for the time-constant variants.** The published CSVs ran the exponential
+recursions on the full 5-minute grid and then removed rows inside long CGM gaps. The rebuild
+therefore recovers each row's input from the stored state and re-runs the recursion with the new
+decay. It is exact on contiguous rows and reproduces the stored states at the published constants;
+after a gap, doses given inside the gap are placed at the first row after it.
+
+**Status of the analyses.** These analyses examine the same models as the paper. They are reported
+in the prototype documentation and are not part of the peer-reviewed article.

@@ -1,0 +1,25 @@
+# Paths for the real-data evaluation scripts in evaluation/ (v5.1.0).
+# The patient CSVs and fitted checkpoints are NOT distributed with this
+# repository (see docs/REPRODUCIBILITY.md). Point data_root at your own copy;
+# every other path below is relative to data_root. Override data_root with the
+# environment variable T1DUJXUOM_DATA_ROOT.
+data_root: ""
+output_dir: "outputs/evaluation"        # relative to the repository root
+sensitivity_models_dir: "sens_models"   # relative to data_root
+
+cohorts:
+  Manchester:
+    data: "Processed_Train_Data_V2"
+    models_fixed: "Manchester_multiseed/pipeline_fixed"   # lambda > 0 configs (v5.0.0 fix)
+    models_old: "Manchester_multiseed/pipeline"           # Vanilla, NoMono (lambda = 0)
+    published_onestep: "Manchester_multiseed/results/onestep_rmse_combined_fixed.csv"
+    published_rollout: "Manchester_multiseed/results/rollout_multiseed_fixed.csv"
+    interpolation_audit: "Manchester_multiseed/results/interpolation_audit_manchester.csv"
+    pids: ["2301", "2302", "2304", "2305", "2306", "2307", "2308",
+           "2309", "2313", "2314", "2401", "2403", "2405"]
+  Ohio:
+    data: "OhioT1DM/Processed_Ohio"
+    models_fixed: "OhioT1DM/pipeline_fixed"
+    models_old: "OhioT1DM/pipeline"
+    pids: ["559", "563", "570", "575", "588", "591",
+           "540", "544", "552", "567", "584", "596"]

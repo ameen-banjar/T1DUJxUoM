@@ -4,7 +4,7 @@ message: "If you use T1DUJxUoM in academic work, please cite the archived softwa
 title: "T1DUJxUoM: Forecasting Accuracy Is Not Enough — Safety-Oriented Evaluation of Neural Digital Twins Before In-Silico Insulin and Carbohydrate Intervention in Type 1 Diabetes"
 type: software
 
-abstract: "T1DUJxUoM is the reproducibility companion for a six-configuration ablation of physiology-guided LSTM digital twins for Type 1 Diabetes, evaluated across two independent cohorts (University of Manchester T1D-UOM and OhioT1DM) and five random seeds under a strict 60/20/20 chronological train/validation/test split. It includes the training pipeline (direct glucose prediction, stochastic glucose masking, corrected raw-space double-monotonicity loss), evaluation scripts (multi-horizon rollout RMSE, naive-persistence and Ridge-AR baselines, insulin/carbohydrate dose-response audit, and an in-silico counterfactual scenario panel), a regression test guarding a previously fixed raw-space perturbation defect, and configuration files needed to reproduce the tables and figures in the accompanying paper. It supersedes and replaces the results reported in the earlier T1DUJxUoM v3.0.0 (10.5281/zenodo.18434352) and v4.0.0 (10.5281/zenodo.20693048) releases, which used a different evaluation split and, for v4.0.0, an implementation defect in the monotonicity-penalty perturbation later identified and corrected."
+abstract: "T1DUJxUoM is the reproducibility companion for a six-configuration ablation of physiology-guided LSTM digital twins for Type 1 Diabetes, evaluated across two independent cohorts (University of Manchester T1D-UOM and OhioT1DM) and five random seeds under a strict 60/20/20 chronological train/validation/test split. It includes the training pipeline (direct glucose prediction, stochastic glucose masking, corrected raw-space double-monotonicity loss), evaluation scripts (multi-horizon rollout RMSE, naive-persistence and Ridge-AR baselines, insulin/carbohydrate dose-response audit, and an in-silico counterfactual scenario panel), a regression test guarding a previously fixed raw-space perturbation defect, and configuration files needed to reproduce the tables and figures in the accompanying paper (Front. Endocrinol. 17:1958918, doi:10.3389/fendo.2026.1958918), which corresponds to release v5.0.0. Release v5.1.0 is additive and leaves every v5.0.0 file unchanged: it adds a path-configurable real-data evaluation pipeline (clinical error-grid and event metrics, Glycemia Risk Index, conformal uncertainty calibration, dose-response timing and magnitude, one-at-a-time sensitivity retraining), a local participant-eligibility checker, and a validation protocol for new T1D cohorts. It supersedes and replaces the results reported in the earlier T1DUJxUoM v3.0.0 (10.5281/zenodo.18434352) and v4.0.0 (10.5281/zenodo.20693048) releases, which used a different evaluation split and, for v4.0.0, an implementation defect in the monotonicity-penalty perturbation later identified and corrected."
 
 authors:
   - family-names: "Ibrahim"
@@ -33,14 +33,14 @@ contact:
     affiliation: "University of Jeddah"
     email: "abanjar@uj.edu.sa"
 
-version: "5.0.0"
-date-released: "2026-08-04"
+version: "5.1.0"
+date-released: "2026-12-12"
 
 license: MIT
 
 repository-code: "https://github.com/ameen-banjar/T1DUJxUoM"
-repository-artifact: "https://zenodo.org/records/21794825"
-url: "https://doi.org/10.5281/zenodo.21794825"
+repository-artifact: "https://doi.org/10.5281/zenodo.18380841"
+url: "https://doi.org/10.5281/zenodo.18380841"
 
 identifiers:
   - type: url
@@ -49,7 +49,7 @@ identifiers:
 
   - type: doi
     value: 10.5281/zenodo.21794825
-    description: "Versioned DOI for the archived T1DUJxUoM software release v5.0.0 on Zenodo, corresponding to the results in the current paper (raw-space perturbation fix, two-cohort/five-seed protocol)."
+    description: "Versioned DOI for the archived T1DUJxUoM software release v5.0.0 on Zenodo, corresponding to the results in the published paper (raw-space perturbation fix, two-cohort/five-seed protocol). Cite this version for the paper's results."
 
   - type: doi
     value: 10.5281/zenodo.18380841
@@ -62,6 +62,26 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.18434352
     description: "DOI for the earlier (superseded) T1DUJxUoM v3.0.0 release; uses a different evaluation split and does not correspond to the results in the current paper."
+
+preferred-citation:
+  type: article
+  title: "Forecasting accuracy is not enough: safety-oriented evaluation of neural digital twins prior to in-silico insulin and carbohydrate intervention in type 1 diabetes"
+  authors:
+    - family-names: "Ibrahim"
+      given-names: "Ahmed"
+    - family-names: "Banjar"
+      given-names: "Ameen"
+    - family-names: "Harper"
+      given-names: "Simon"
+    - family-names: "Alarood"
+      given-names: "Ala"
+    - family-names: "Alsolami"
+      given-names: "Eesa"
+  journal: "Frontiers in Endocrinology"
+  volume: 17
+  start: "1958918"
+  year: 2026
+  doi: 10.3389/fendo.2026.1958918
 
 keywords:
   - "type 1 diabetes"

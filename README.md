@@ -2,9 +2,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Paper Status](https://img.shields.io/badge/Paper-Under_Review-orange.svg)](https://github.com/)
+[![Paper](https://img.shields.io/badge/Paper-Front._Endocrinol._17%3A1958918-green.svg)](https://doi.org/10.3389/fendo.2026.1958918)
 [![tests](https://github.com/ameen-banjar/T1DUJxUoM/actions/workflows/tests.yml/badge.svg)](https://github.com/ameen-banjar/T1DUJxUoM/actions/workflows/tests.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21794825.svg)](https://doi.org/10.5281/zenodo.21794825)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18380841.svg)](https://doi.org/10.5281/zenodo.18380841)
 
 **Authors:**
 - **Ahmed Ibrahim** (University of Jeddah, Saudi Arabia)
@@ -30,7 +30,7 @@ persistence baseline beats every trained neural configuration on multi-horizon r
 audit both axes explicitly, rather than assuming low forecasting error implies safe intervention
 behaviour.
 
-### Corrected in this release (v5.0.0)
+### Corrected in v5.0.0
 
 An implementation defect was identified and fixed in the training-time monotonicity-penalty
 perturbation. The penalty is meant to probe the model's response to a genuine
@@ -50,7 +50,45 @@ affected, since the penalty term is never computed when `lambda = 0`.
 
 ---
 
-## Key findings (see paper for full statistics)
+## Relation to the published paper (read this first)
+
+The paper was published as: Ibrahim A, Banjar A, Harper S, Alarood A, Alsolami E (2026).
+*Forecasting accuracy is not enough: safety-oriented evaluation of neural digital twins prior to
+in-silico insulin and carbohydrate intervention in type 1 diabetes.* Front. Endocrinol.
+17:1958918. doi: [10.3389/fendo.2026.1958918](https://doi.org/10.3389/fendo.2026.1958918).
+
+| Release | Zenodo DOI | What it is |
+|---|---|---|
+| **v5.0.0** | [10.5281/zenodo.21794825](https://doi.org/10.5281/zenodo.21794825) | The release that corresponds to the published paper. Cite it for every result reported in the paper. |
+| **v5.1.0** | assigned by Zenodo on release (concept DOI [10.5281/zenodo.18380841](https://doi.org/10.5281/zenodo.18380841) always resolves to the latest) | An additive release for the prototype-development stage. It adds tools and supplementary analyses. It does **not** change the paper, its numbers or any v5.0.0 file. |
+
+v5.1.0 is backward compatible with v5.0.0. Every file that existed at the `v5.0.0` tag is
+byte-identical in v5.1.0; `tests/test_v510_additions.py` checks their SHA-256 hashes against the
+tag on every push. The new real-data evaluation scripts were run on the published checkpoints and
+reproduce the paper's one-step and rollout RMSE values (maximum absolute difference below
+0.001 mg/dL). The analyses added in v5.1.0 are therefore supplementary analyses of the same
+published models; they are not part of the peer-reviewed article.
+
+### Added in v5.1.0
+
+- `evaluation/`: the real-data evaluation pipeline used for the paper's models, with paths set in
+  `configs/eval_paths.yaml` (no hard-coded locations). It adds clinical metrics beyond RMSE (Clarke
+  error grid, hypoglycemia/hyperglycemia event detection, TIR/TBR/TAR and the Glycemia Risk
+  Index), seed-ensemble uncertainty with split-conformal and normalized-conformal calibration,
+  insulin dose-response timing and magnitude, the accuracy-plausibility trade-off across
+  $\lambda$, and a one-at-a-time sensitivity retraining of `FullCore` for $\tau_{ins}$,
+  $\tau_{carbs}$ and $p_{mask}$.
+- `tools/check_eligibility.py`: a local participant-eligibility checker (criteria E1-E6) for any
+  T1D cohort. It runs on the researcher's machine; no data leave it.
+- `docs/PROTOCOL.md`: a generic validation protocol for new T1D cohorts and its instantiation for a
+  retrospective, de-identified Saudi cohort.
+- `tests/test_v510_additions.py`: frozen-artifact, clinical-metric, eligibility and IOB/COB
+  rebuild tests.
+- `CHANGELOG.md`.
+
+---
+
+## Key findings of the paper (see paper for full statistics)
 
 1. **The RMSE paradox.** A physiology-free `Vanilla` LSTM has the lowest one-step RMSE in both
    cohorts (Manchester 7.00, Ohio 5.02 mg/dL), and a naive persistence baseline with no learned
@@ -109,14 +147,18 @@ described above, in standardised-feature space with the additive offset.
 ```text
 T1DUJxUoM/
 ├── configs/            # train_config.yaml, feature_schema.yaml, panel_protocol.yaml
-├── docs/                # Reproducibility guide
+├── docs/                # Reproducibility guide, validation protocol (PROTOCOL.md)
+├── evaluation/         # v5.1.0: real-data evaluation and sensitivity scripts (paths in configs/eval_paths.yaml)
+├── tools/
+│   └── check_eligibility.py # v5.1.0: local participant-eligibility checker (E1-E6)
 ├── scripts/
 │   ├── 01_generate_demo.py  # Synthetic data, real 8-feature FullCore schema
 │   ├── 02_train_model.py    # Training loop: direct prediction, masking + corrected double-monotonicity loss
 │   └── 03_run_panel_demo.py # Counterfactual scenario panel (baseline / unbolused meal / overbolus / meal omitted)
 ├── tests/
-│   └── test_perturbation.py # Regression test for the raw-space perturbation fix
-├── .github/workflows/tests.yml  # Runs the perturbation test on every push/PR
+│   ├── test_perturbation.py # Regression test for the raw-space perturbation fix
+│   └── test_v510_additions.py # v5.1.0: frozen v5.0.0 artifacts + new-tool tests
+├── .github/workflows/tests.yml  # Runs all tests on every push/PR
 ├── t1dujxuom/           # Source code package
 ├── data_demo/           # Synthetic demo data (real patient CSVs are not redistributed)
 ├── pretrained_models/   # Demo model artefacts (regenerated with the corrected code)
@@ -135,10 +177,31 @@ data-use agreement with the OhioT1DM maintainers. The scripts in this repository
 identical training/evaluation mechanics on synthetic data with the same schema, so the pipeline can
 be verified end-to-end without access to either dataset.
 
+From v5.1.0, researchers who hold the data can run the real-data evaluation directly. Set
+`data_root` in `configs/eval_paths.yaml` (or the environment variable `T1DUJXUOM_DATA_ROOT`) and run,
+from `evaluation/`:
+
+```bash
+python 01_export_predictions.py Manchester     # and Ohio: held-out predictions from the checkpoints
+python 02_verify_and_clinical.py               # checks the paper's RMSE values, then clinical metrics
+python 03_uncertainty.py                       # seed-ensemble and conformal prediction intervals
+python 04_dose_response_dynamics.py Manchester # and Ohio: dose-response timing and magnitude
+python ../tools/check_eligibility.py --out <output_dir>/eligibility_Manchester.csv \
+       --map ts=time,Raw_Bolus=bolus_u,meal_carbs_g=carbs_g,Basal_Rate=basal_u_h <data>/Train_*.csv
+python 05_summary_figures.py                   # SUMMARY.md and figures
+python 06_sensitivity_train.py --worker 0 --nworkers 3   # optional retraining (hours to days on a laptop)
+```
+
+All outputs go to `outputs/evaluation/`, which is excluded from version control because it holds
+per-participant results.
+
 ## Citation
 
-If you use this code, please cite the archived release (DOI
-[10.5281/zenodo.21794825](https://doi.org/10.5281/zenodo.21794825), v5.0.0) and the paper. The
+If you use this code, please cite the paper
+([10.3389/fendo.2026.1958918](https://doi.org/10.3389/fendo.2026.1958918)) and the archived
+release that matches your use: v5.0.0
+([10.5281/zenodo.21794825](https://doi.org/10.5281/zenodo.21794825)) for the paper's results, or
+v5.1.0 for the evaluation tools, eligibility checker and protocol added after publication. The
 earlier `T1DUJxUoM` v3.0.0 (DOI [10.5281/zenodo.18434352](https://doi.org/10.5281/zenodo.18434352))
 and v4.0.0 (DOI [10.5281/zenodo.20693048](https://doi.org/10.5281/zenodo.20693048)) releases
 correspond to superseded analyses (different split protocol, and — for v4.0.0 — the
